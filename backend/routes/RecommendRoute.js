@@ -1,12 +1,11 @@
 import express from 'express';
-import fetch from 'node-fetch';
 
 const router = express.Router();
 
 // Rekomendasi berbasis konten
 router.get('/recommend/content/:id', async (req, res) => {
   try {
-    const limit = req.query.limit || 5;
+    const limit = req.query.limit || 3;
     const response = await fetch(`http://localhost:6000/recommend/content/${req.params.id}?limit=${limit}`);
     const data = await response.json();
     res.json(data);
@@ -19,7 +18,7 @@ router.get('/recommend/content/:id', async (req, res) => {
 // Rekomendasi berbasis kolaboratif
 router.get('/recommend/collab/:userId', async (req, res) => {
   try {
-    const limit = req.query.limit || 5;
+    const limit = req.query.limit || 3;
     const response = await fetch(`http://localhost:6000/recommend/collab/${req.params.userId}?limit=${limit}`);
     const data = await response.json();
     res.json(data);

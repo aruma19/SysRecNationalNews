@@ -303,3 +303,26 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwidXNlcm5hb
 ###
 POST http://localhost:5004/recommend/content/1
 { "query": "berita tentang energi hijau" }
+
+###
+//Login Akun User
+POST http://localhost:5004/login
+Content-Type: application/json
+
+{
+    "email": "farskuy@gmail.com",
+    "password": "farskuy"
+}
+
+//Melihat Daftar berita
+###
+GET http://localhost:5004/news
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTA3VDExOjIzOjI5LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1OTgzNjcxNiwiZXhwIjoxNzU5ODQwMzE2fQ.ylIDoxPcx8kt7ng1dByheDL3aalbChZ0C80TtnFY6Fk
+
+###
+GET http://localhost:6000/recommend/content/7?limit=3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTA3VDExOjIzOjI5LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1OTgzNjcxNiwiZXhwIjoxNzU5ODQwMzE2fQ.ylIDoxPcx8kt7ng1dByheDL3aalbChZ0C80TtnFY6Fk
+
+###
+GET http://localhost:6000/recommend/collab/7?limit=5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTA3VDExOjIzOjI5LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1OTgzNjcxNiwiZXhwIjoxNzU5ODQwMzE2fQ.ylIDoxPcx8kt7ng1dByheDL3aalbChZ0C80TtnFY6Fk

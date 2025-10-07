@@ -14,12 +14,23 @@ from sklearn.metrics.pairwise import linear_kernel
 # Konfigurasi
 EXPRESS_BASE_URL = os.environ.get("EXPRESS_BASE_URL", "http://localhost:5004")
 PORT = int(os.environ.get("PORT", 6000))
+TOKEN = "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTA3VDExOjMxOjU2LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1OTgzNzcwOCwiZXhwIjoxNzU5ODQxMzA4fQ.Ti613OCwvFHLc4kR-nCHTkAKOSa09Xob1Pe9ID8AX4k"
 
 app = Flask(__name__)
 CORS(app, supports_credentials=True)
 
 # ---------- Utility ----------
 
+def get_news():
+    try:
+        headers = {"Authorization": TOKEN}
+        response = requests.get(f"{EXPRESS_BASE_URL}/news", headers=headers)
+        response.raise_for_status()
+        return response.json()
+    except requests.exceptions.RequestException as e:
+        app.logger.error(f"Gagal ambil news dari express: {e}")
+        return []
+    
 def fetch_news_from_express():
     """
     Mengambil semua berita dari backend Express.

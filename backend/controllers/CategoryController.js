@@ -22,7 +22,7 @@ export const getCategoryById = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-re
+
 // Create new category
 export const createCategory = async (req, res) => {
   try {
