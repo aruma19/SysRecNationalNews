@@ -12,7 +12,7 @@ Content-Type: application/json
 
 ###
 //Mencoba Register mengggunakan akun lain
-POST http://localhost:5003/register
+POST http://localhost:5004/register
 Content-Type: application/json
 
 {
@@ -24,7 +24,7 @@ Content-Type: application/json
 
 ###
 //Mencoba Register mengggunakan akun lain
-POST http://localhost:5003/register
+POST http://localhost:5004/register
 Content-Type: application/json
 
 {
@@ -58,7 +58,7 @@ Content-Type: application/json
 //Logout Akun User
 DELETE http://localhost:5004/logout
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTA2VDExOjQ3OjUxLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1OTc1MTY5NiwiZXhwIjoxNzU5NzUxNzI2fQ.1bncCZxo1A_DWLd0Lz3V1H5vpIyJlJVpHrSrtAqbcqI
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwidXNlcm5hbWUiOiJpbmNlcyIsImVtYWlsIjoiaW5jZXNAZ21haWwuY29tIiwiZ2VuZGVyIjoiRmVtYWxlIiwiY3JlYXRlZEF0IjoiMjAyNS0wNS0yMlQwOToyMzozOC4wMDBaIiwidXBkYXRlZEF0IjoiMjAyNS0xMC0wN1QxMzoxNjoyOC4wMDBaIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTk4NTUwOTksImV4cCI6MTc1OTg1ODY5OX0.tex7xzDcBKcjZrzEyx1fg0KEz1hqV5NMSXjj1WF7_gQ
 
 ###
 //Update Data User
@@ -150,31 +150,30 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hb
 ///Fitur Admin
 ###
 //Register Akun Admin
-POST http://localhost:5003/register/admin
+POST http://localhost:5004/register/admin
 Content-Type: application/json
 
 {
-    "username": "adminserius",
-    "email": "adminserius@gmail.com",
-    "password": "adminserius"
+    "username": "adminlagi",
+    "email": "adminlagi@gmail.com",
+    "password": "adminlagi"
 }
 
 ###
 //Login Akun Admin
-POST http://localhost:5003/login
+POST http://localhost:5004/login
 Content-Type: application/json
 
 {
-    "email": "adminserius@gmail.com",
-    "password": "adminserius"
+    "email": "admin@gmail.com",
+    "password": "admin"
 }
 
 ###
 //Logout Akun Admin
-POST http://localhost:5003/logout
+DELETE http://localhost:5004/logout
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwiY3JlYXRlZEF0IjoiMjAyNS0wNS0yMlQwOTowOTozNS4wMDBaIiwidXBkYXRlZEF0IjoiMjAyNS0wNS0yMlQwOTowOTozNS4wMDBaIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ4NDAzOTY0LCJleHAiOjE3NDg0MDU3NjR9.KPPhvQo0EFAfhQvGnAlpXatDM6OlrSBxzQLAlA_8h3o
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwiY3JlYXRlZEF0IjoiMjAyNS0wNS0yMlQwOTowOTozNS4wMDBaIiwidXBkYXRlZEF0IjoiMjAyNS0xMC0xMFQwNjowNjo1Ni4wMDBaIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzYwMDc2NDU3LCJleHAiOjE3NjAwODAwNTd9.32z8r-zkpU7n3FiUxePp4IzUNlDTbt18M_qfp6M7bMY
 
 ###
 PUT http://localhost:5003/user/profile-picture
@@ -197,12 +196,12 @@ file: (pilih file image dari form data)
 
 ###
 //Membuat Kategori Berita
-POST http://localhost:5003/categories
+POST http://localhost:5004/categories
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwiY3JlYXRlZEF0IjoiMjAyNS0wNS0yMlQwOTowOTozNS4wMDBaIiwidXBkYXRlZEF0IjoiMjAyNS0wNS0yMlQwOTowOTozNS4wMDBaIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ4OTQ0NDk4LCJleHAiOjE3NDg5NDQ1Mjh9.qZCy5wwnE8eMGKXbgGTiluevfo-sdxyKivQr7pGuUVc
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwiY3JlYXRlZEF0IjoiMjAyNS0wNS0yMlQwOTowOTozNS4wMDBaIiwidXBkYXRlZEF0IjoiMjAyNS0xMC0xMFQwNjowNzo1Ny4wMDBaIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzYwMDc2NDc5LCJleHAiOjE3NjAwODAwNzl9.Fzo4FdVX3bN0lDLVc7187BpkU7JcFacfb-CGp6GkfyA
 
 {
-  "category": "Global Warming"
+  "category": "Awiktok"
 }
 
 ###
@@ -226,9 +225,9 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hb
 
 ###
 //Menambahkan Data Berita
-POST http://localhost:5003/news 
+POST http://localhost:5004/news 
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwiY3JlYXRlZEF0IjoiMjAyNS0wNS0yMlQwOTowOTozNS4wMDBaIiwidXBkYXRlZEF0IjoiMjAyNS0wNS0yMlQwOTowOTozNS4wMDBaIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ4NDA0MDI2LCJleHAiOjE3NDg0MDU4MjZ9.K2pL3WcWm546QAxuxo8ov2IwROA8zkeNKUx5Qhwn124
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwiY3JlYXRlZEF0IjoiMjAyNS0wNS0yMlQwOTowOTozNS4wMDBaIiwidXBkYXRlZEF0IjoiMjAyNS0xMC0xMFQwNjowNzo1Ny4wMDBaIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzYwMDc2NDc5LCJleHAiOjE3NjAwODAwNzl9.Fzo4FdVX3bN0lDLVc7187BpkU7JcFacfb-CGp6GkfyA
 
 //image_small:"/uploads/wleowelo.png"
 {
@@ -314,15 +313,36 @@ Content-Type: application/json
     "password": "farskuy"
 }
 
+###
+GET http://localhost:5004/news/public
+
 //Melihat Daftar berita
 ###
 GET http://localhost:5004/news
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTA3VDExOjIzOjI5LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1OTgzNjcxNiwiZXhwIjoxNzU5ODQwMzE2fQ.ylIDoxPcx8kt7ng1dByheDL3aalbChZ0C80TtnFY6Fk
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDA3OjQ1OjU1LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDA4MjM4NSwiZXhwIjoxNzYwMDg1OTg1fQ.7ucKCQfAYTRDGlbsOu_c-t46NF1zVhgLk_MHb8J8kyY
 
-###
-GET http://localhost:6000/recommend/content/7?limit=3
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTA3VDExOjIzOjI5LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1OTgzNjcxNiwiZXhwIjoxNzU5ODQwMzE2fQ.ylIDoxPcx8kt7ng1dByheDL3aalbChZ0C80TtnFY6Fk
+### Content-based Recommendation (berita mirip dengan berita ID 7)
+GET http://localhost:6000/recommend/content/1?limit=3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDExOjA4OjE1LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDA5OTE1MSwiZXhwIjoxNzYwMTAyNzUxfQ.mX9agXKyfQCj5ntACGxgzaDT5eM-FGJh6gky7-a33fg
 
-###
-GET http://localhost:6000/recommend/collab/7?limit=5
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTA3VDExOjIzOjI5LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1OTgzNjcxNiwiZXhwIjoxNzU5ODQwMzE2fQ.ylIDoxPcx8kt7ng1dByheDL3aalbChZ0C80TtnFY6Fk
+### Collaborative Filtering (rekomendasi untuk user ID 1)
+GET http://localhost:6000/recommend/collab/7?limit=3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDA3OjQ1OjU1LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDA4MjM4NSwiZXhwIjoxNzYwMDg1OTg1fQ.7ucKCQfAYTRDGlbsOu_c-t46NF1zVhgLk_MHb8J8kyY
+
+### ==========================================
+### 6. LIKE OPERATIONS (untuk testing)
+### ==========================================
+
+### Like berita (ERROR)
+POST http://localhost:5004/news/liked
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDA2OjAwOjE0LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDA3NjEyMSwiZXhwIjoxNzYwMDc5NzIxfQ.6Xsnn7GEDhbMQoZfjpU9wXuEUoaKqJlIA00GjRu3Hl8
+
+Content-Type: application/json
+
+{
+    "newsId": 13
+}
+
+### Cek apakah berita sudah dilike
+GET http://localhost:5004/news/liked/check/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDA2OjAwOjE0LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDA3NjEyMSwiZXhwIjoxNzYwMDc5NzIxfQ.6Xsnn7GEDhbMQoZfjpU9wXuEUoaKqJlIA00GjRu3Hl8

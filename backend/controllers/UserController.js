@@ -96,17 +96,13 @@ async function loginHandler(req, res) {
     // Hash refresh token sebelum disimpan di DB
     const hashedRefreshToken = await bcrypt.hash(refreshToken, 10);
 
+    // Simpan refresh token langsung (tanpa di-hash)
     if (role === "user") {
-      await User.update(
-        { refresh_token: hashedRefreshToken },
-        { where: { id: user.id } }
-      );
+      await User.update({ refresh_token: refreshToken }, { where: { id: user.id } });
     } else {
-      await Admin.update(
-        { refresh_token: hashedRefreshToken },
-        { where: { id: user.id } }
-      );
+      await Admin.update({ refresh_token: refreshToken }, { where: { id: user.id } });
     }
+
 
     // Simpan cookie refresh token
     res.cookie("refreshToken", refreshToken, {

@@ -47,11 +47,26 @@ export const getLikedNews = async (req, res) => {
 
     res.status(200).json(likedNews);
   } catch (error) {
-    console.error(error); // tampilkan detail error di log
+    console.error(error);
     res.status(500).json({ message: error.message });
   }
 };
 
+// **TAMBAHAN BARU: Untuk Recommendation System**
+// Ambil SEMUA data likes (userId dan newsId saja) untuk collaborative filtering
+export const getAllLikes = async (req, res) => {
+  try {
+    const likes = await Like.findAll({
+      attributes: ['userId', 'newsId'],
+      raw: true // Return plain objects, bukan Sequelize instances
+    });
+
+    res.status(200).json(likes);
+  } catch (error) {
+    console.error('Error fetching all likes:', error);
+    res.status(500).json({ message: error.message });
+  }
+};
 
 // Cek apakah user sudah like berita tertentu
 export const checkLikeStatus = async (req, res) => {
@@ -63,11 +78,12 @@ export const checkLikeStatus = async (req, res) => {
       where: { userId, newsId }
     });
 
-    res.status(200).json({ liked: !!like }); // true jika like ditemukan, false jika tidak
+    res.status(200).json({ liked: !!like });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 };
+
 // Hapus like (unlike)
 export const unLikedNews = async (req, res) => {
   try {
@@ -84,6 +100,7 @@ export const unLikedNews = async (req, res) => {
   }
 };
 
+// Hitung jumlah like untuk berita tertentu
 export const getLikeCount = async (req, res) => {
   try {
     const newsId = req.params.id;

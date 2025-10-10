@@ -4,13 +4,14 @@ import {
   getNewById,
   createNew,
   updateNew,
-  deleteNew
+  deleteNew,
+  getPublicNews
 } from "../controllers/NewController.js";
 import { verifyToken } from "../middleware/VerifyToken.js";
 
 const router = express.Router();
 
-router.get("/news/public", getNews);
+router.get("/news/public", getPublicNews);
 router.get("/news/public/:id", getNewById);
 
 router.get("/news", verifyToken, getNews);

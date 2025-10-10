@@ -112,4 +112,17 @@ async function deleteNew(req, res) {
   }
 }
 
-export { getNews, getNewById, createNew, updateNew, deleteNew };
+async function getPublicNews(req, res) {
+  try {
+    const news = await New.findAll({
+      include: [{ model: Category, attributes: ["category"] }],
+      order: [["createdAt", "DESC"]],
+    });
+    res.json(news);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+}
+
+
+export { getNews, getNewById, createNew, updateNew, deleteNew, getPublicNews };

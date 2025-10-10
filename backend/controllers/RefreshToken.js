@@ -27,7 +27,7 @@ export const refreshToken = async (req, res) => {
       safeUserData.role = role;
 
       const accessToken = jwt.sign(safeUserData, process.env.ACCESS_TOKEN_SECRET, {
-        expiresIn: '30s'
+        expiresIn: '30m'
       });
 
       res.json({ accessToken });
