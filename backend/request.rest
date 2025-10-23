@@ -319,11 +319,11 @@ GET http://localhost:5004/news/public
 //Melihat Daftar berita
 ###
 GET http://localhost:5004/news
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDA3OjQ1OjU1LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDA4MjM4NSwiZXhwIjoxNzYwMDg1OTg1fQ.7ucKCQfAYTRDGlbsOu_c-t46NF1zVhgLk_MHb8J8kyY
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDEzOjIyOjMwLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDEwNzQ5MywiZXhwIjoxNzYwMTExMDkzfQ.HgRRKkgfmC5tMDMht3WdKm6qPquxa2F_Jv21uz_HmoA
 
 ### Content-based Recommendation (berita mirip dengan berita ID 7)
-GET http://localhost:6000/recommend/content/1?limit=3
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDExOjA4OjE1LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDA5OTE1MSwiZXhwIjoxNzYwMTAyNzUxfQ.mX9agXKyfQCj5ntACGxgzaDT5eM-FGJh6gky7-a33fg
+GET http://localhost:6000/recommend/content/30?limit=3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDEzOjIyOjMwLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDEwNzQ5MywiZXhwIjoxNzYwMTExMDkzfQ.HgRRKkgfmC5tMDMht3WdKm6qPquxa2F_Jv21uz_HmoA
 
 ### Collaborative Filtering (rekomendasi untuk user ID 1)
 GET http://localhost:6000/recommend/collab/7?limit=3
@@ -346,3 +346,112 @@ Content-Type: application/json
 ### Cek apakah berita sudah dilike
 GET http://localhost:5004/news/liked/check/1
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDA2OjAwOjE0LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDA3NjEyMSwiZXhwIjoxNzYwMDc5NzIxfQ.6Xsnn7GEDhbMQoZfjpU9wXuEUoaKqJlIA00GjRu3Hl8
+
+
+### ========================================
+### AUTHENTICATION - Get Token First
+### ========================================
+
+### Login to get access token
+POST http://localhost:5004/login
+Content-Type: application/json
+
+{
+  "email": "farskuy@gmail.com",
+  "password": "farskuy"
+}
+
+### ========================================
+### HEALTH CHECKS
+### ========================================
+
+### Check Express Backend Health
+GET http://localhost:5004/health
+
+### Check Python Flask Health
+GET http://localhost:6000/health
+
+### ========================================
+### EXPRESS BACKEND - Direct Endpoints
+### ========================================
+
+### Get All News
+GET http://localhost:5004/news
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTExVDE0OjM1OjExLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDE5NTE3MSwiZXhwIjoxNzYwMTk4NzcxfQ.Ce4KOoUscz0Vt3VYvHRr5VkO6-7-g7dFUccKDchVu6g
+
+### Get All Likes (untuk recommendation service)
+GET http://localhost:5004/likes
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTExVDE0OjM1OjExLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDE5NTE3MSwiZXhwIjoxNzYwMTk4NzcxfQ.Ce4KOoUscz0Vt3VYvHRr5VkO6-7-g7dFUccKDchVu6g
+
+### Get Single News by ID
+GET http://localhost:5004/news/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTExVDE0OjM1OjExLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDE5NTE3MSwiZXhwIjoxNzYwMTk4NzcxfQ.Ce4KOoUscz0Vt3VYvHRr5VkO6-7-g7dFUccKDchVu6g
+
+### ========================================
+### PYTHON FLASK - Direct Testing
+### ========================================
+
+### Test Content-Based Recommendation (Direct to Python)
+### Rekomendasi berita mirip dengan berita ID 30
+GET http://localhost:5004/recommend/content/1?limit=3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTIzVDA1OjE0OjE1LjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MTE5NjcxNCwiZXhwIjoxNzYxMjAwMzE0fQ.X9fULgdur9OJSd6WcYdsZ-rjtsz26ibO5fYEtb_Fan4
+
+### Test Collaborative Filtering (Direct to Python)
+### Rekomendasi untuk user ID 1
+GET http://localhost:6000/recommend/collab/1?limit=6
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTIzVDA1OjI5OjEyLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MTIwMDU3NiwiZXhwIjoxNzYxMjA0MTc2fQ.L3ZzX8Jn5dx2NosdsAi_uDsiQ8z1wxHWLERgyYsOq10
+
+### ========================================
+### RECOMMENDATION via EXPRESS (Frontend akan pakai ini)
+### ========================================
+
+### Content-Based Recommendation via Express
+### Express akan forward request ke Python Flask
+GET http://localhost:5004/recommend/content/2?limit=3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTExVDE0OjM1OjExLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDE5NTE3MSwiZXhwIjoxNzYwMTk4NzcxfQ.Ce4KOoUscz0Vt3VYvHRr5VkO6-7-g7dFUccKDchVu6g
+
+### Collaborative Filtering via Express
+### Express akan forward request ke Python Flask
+GET http://localhost:5004/recommend/collab/1?limit=6
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTExVDE0OjM1OjExLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDE5NTE3MSwiZXhwIjoxNzYwMTk4NzcxfQ.Ce4KOoUscz0Vt3VYvHRr5VkO6-7-g7dFUccKDchVu6g
+
+### ========================================
+### TEST CASES - Different Scenarios
+### ========================================
+
+### Test dengan berita ID berbeda
+GET http://localhost:5004/recommend/content/1?limit=5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTExVDE0OjM1OjExLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDE5NTE3MSwiZXhwIjoxNzYwMTk4NzcxfQ.Ce4KOoUscz0Vt3VYvHRr5VkO6-7-g7dFUccKDchVu6g
+
+### Test dengan user ID berbeda
+GET http://localhost:5004/recommend/collab/7?limit=3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTExVDE0OjM1OjExLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDE5NTE3MSwiZXhwIjoxNzYwMTk4NzcxfQ.Ce4KOoUscz0Vt3VYvHRr5VkO6-7-g7dFUccKDchVu6g
+
+### ========================================
+### LIKE OPERATIONS (untuk testing collaborative)
+### ========================================
+
+### Add Like to News
+POST http://localhost:5004/news/liked
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDEzOjIyOjMwLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDEwNzQ5MywiZXhwIjoxNzYwMTExMDkzfQ.HgRRKkgfmC5tMDMht3WdKm6qPquxa2F_Jv21uz_HmoA
+
+{
+  "newsId": 2
+}
+
+### Get User's Liked News
+GET http://localhost:5004/news/liked/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDEzOjIyOjMwLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDEwNzQ5MywiZXhwIjoxNzYwMTExMDkzfQ.HgRRKkgfmC5tMDMht3WdKm6qPquxa2F_Jv21uz_HmoA
+
+### Check Like Status
+GET http://localhost:5004/news/liked/check/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDEzOjIyOjMwLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDEwNzQ5MywiZXhwIjoxNzYwMTExMDkzfQ.HgRRKkgfmC5tMDMht3WdKm6qPquxa2F_Jv21uz_HmoA
+
+### Unlike News
+DELETE http://localhost:5004/news/liked/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDEzOjIyOjMwLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDEwNzQ5MywiZXhwIjoxNzYwMTExMDkzfQ.HgRRKkgfmC5tMDMht3WdKm6qPquxa2F_Jv21uz_HmoA
+
+### Get Like Count for News
+GET http://localhost:5004/news/likesCount/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJmYXJza3V5IiwiZW1haWwiOiJmYXJza3V5QGdtYWlsLmNvbSIsImdlbmRlciI6Ik1hbGUiLCJjcmVhdGVkQXQiOiIyMDI1LTA1LTIxVDE0OjU2OjE3LjAwMFoiLCJ1cGRhdGVkQXQiOiIyMDI1LTEwLTEwVDEzOjIyOjMwLjAwMFoiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MDEwNzQ5MywiZXhwIjoxNzYwMTExMDkzfQ.HgRRKkgfmC5tMDMht3WdKm6qPquxa2F_Jv21uz_HmoA

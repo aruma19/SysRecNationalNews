@@ -4,6 +4,7 @@ import { BASE_URL } from "../../utils";
 import Swal from "sweetalert2";
 import { jwtDecode } from "jwt-decode";
 import strictInstance from "../../utils/axiosInstance";
+import { getContentBasedRecommendations } from "../../api/RecommendationApi";
 
 const Detail = () => {
   const { id } = useParams();
@@ -76,70 +77,63 @@ const Detail = () => {
   };
 
   const fetchRecommendations = async () => {
-    setRecommendLoading(true);
-    try {
-      console.log(`Fetching content-based recommendations for news ID: ${id}`);
-      
-      // Panggil endpoint rekomendasi content-based dengan limit 3
-      const response = await strictInstance.get(`/recommend/content/${id}`, {
-        params: { limit: 3 }
-      });
-      
-      console.log("Content-based recommendation response:", response.data);
-      
-      // Handle berbagai format response
-      let recData = [];
-      if (Array.isArray(response.data)) {
-        recData = response.data;
-      } else if (response.data && Array.isArray(response.data.data)) {
-        recData = response.data.data;
-      } else if (response.data && Array.isArray(response.data.recommendations)) {
-        recData = response.data.recommendations;
-      }
-      
-      // Filter out berita yang sedang dibaca (tidak boleh merekomendasikan dirinya sendiri)
-      const filteredRecs = recData.filter(rec => rec.id !== parseInt(id));
-      
-      console.log(`Filtered recommendations (excluding current news): ${filteredRecs.length} items`);
-      setRecommendations(filteredRecs);
-      
-      if (filteredRecs.length === 0) {
-        console.warn("Tidak ada rekomendasi content-based, menggunakan fallback");
-        // Fallback: fetch berita terbaru
-        const fallbackResponse = await strictInstance.get('/news');
-        const allNews = Array.isArray(fallbackResponse.data) 
-          ? fallbackResponse.data 
-          : fallbackResponse.data.data || [];
-        
-        // Ambil 3 berita random selain yang sedang dibaca
-        const filtered = allNews.filter(n => n.id !== parseInt(id));
-        const randomNews = filtered.sort(() => 0.5 - Math.random()).slice(0, 3);
-        console.log(`Using fallback: ${randomNews.length} random news`);
-        setRecommendations(randomNews);
-      }
-    } catch (error) {
-      console.error("Error fetching content-based recommendations:", error.response?.data || error.message);
-      
-      // Jika gagal, coba fetch berita terbaru sebagai fallback
-      try {
-        console.log("Primary fetch failed, using fallback");
-        const fallbackResponse = await strictInstance.get('/news');
-        const allNews = Array.isArray(fallbackResponse.data) 
-          ? fallbackResponse.data 
-          : fallbackResponse.data.data || [];
-        
-        // Ambil 3 berita random selain yang sedang dibaca
-        const filtered = allNews.filter(n => n.id !== parseInt(id));
-        const randomNews = filtered.sort(() => 0.5 - Math.random()).slice(0, 3);
-        setRecommendations(randomNews);
-      } catch (fallbackError) {
-        console.error("Fallback also failed:", fallbackError);
-        setRecommendations([]);
-      }
-    } finally {
-      setRecommendLoading(false);
+  setRecommendLoading(true);
+  try {
+    console.log(`[Detail] Fetching content-based recommendations for news ID: ${id}`);
+    
+    // PERBAIKAN: Panggil API function, bukan langsung ke strictInstance
+    const recData = await getContentBasedRecommendations(parseInt(id), 3);
+    
+    console.log("[Detail] Recommendation response:", recData);
+    
+    // Handle berbagai format response
+    let recommendations = [];
+    if (Array.isArray(recData)) {
+      recommendations = recData;
+    } else if (recData?.data && Array.isArray(recData.data)) {
+      recommendations = recData.data;
     }
-  };
+    
+    // Filter out berita yang sedang dibaca
+    const filteredRecs = recommendations.filter(rec => rec.id !== parseInt(id));
+    
+    console.log(`[Detail] Filtered recommendations: ${filteredRecs.length} items`);
+    setRecommendations(filteredRecs);
+    
+    if (filteredRecs.length === 0) {
+      console.warn("[Detail] No recommendations, using fallback");
+      // Fallback: fetch berita terbaru
+      const fallbackResponse = await strictInstance.get('/news');
+      const allNews = Array.isArray(fallbackResponse.data) 
+        ? fallbackResponse.data 
+        : fallbackResponse.data.data || [];
+      
+      const filtered = allNews.filter(n => n.id !== parseInt(id));
+      const randomNews = filtered.sort(() => 0.5 - Math.random()).slice(0, 3);
+      console.log(`[Detail] Using fallback: ${randomNews.length} random news`);
+      setRecommendations(randomNews);
+    }
+  } catch (error) {
+    console.error("[Detail] Error fetching recommendations:", error);
+    
+    // Fallback jika error
+    try {
+      const fallbackResponse = await strictInstance.get('/news');
+      const allNews = Array.isArray(fallbackResponse.data) 
+        ? fallbackResponse.data 
+        : fallbackResponse.data.data || [];
+      
+      const filtered = allNews.filter(n => n.id !== parseInt(id));
+      const randomNews = filtered.sort(() => 0.5 - Math.random()).slice(0, 3);
+      setRecommendations(randomNews);
+    } catch (fallbackError) {
+      console.error("[Detail] Fallback also failed:", fallbackError);
+      setRecommendations([]);
+    }
+  } finally {
+    setRecommendLoading(false);
+  }
+};
 
   const fetchLikesAndStatus = async () => {
     try {
